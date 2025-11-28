@@ -1,0 +1,251 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="List Your Service | Artist Finder">
+  <main class="min-h-screen bg-background text-text-main pt-24 pb-12 px-4 relative overflow-hidden">
+     <!-- Background Elements -->
+     <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+      <div class="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px] animate-pulse"></div>
+      <div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <div class="max-w-2xl mx-auto relative z-10">
+      <div class="text-center mb-10">
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">List Your Service</h1>
+        <p class="text-text-muted text-lg">Join our community of artists and help others find what they need.</p>
+      </div>
+
+      <form id="add-service-form" class="bg-surface p-8 rounded-3xl border border-white/5 shadow-xl space-y-6">
+        
+        <!-- Service Name -->
+        <div>
+          <label for="name" class="block text-sm font-medium text-text-muted mb-2">Service Name</label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            required
+            class="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all"
+            placeholder="e.g., Professional Grand Piano Studio"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Type -->
+          <div class="relative group/select">
+            <label for="type" class="block text-sm font-medium text-text-muted mb-2">Service Type</label>
+            <div class="relative">
+              <select 
+                id="type" 
+                name="type" 
+                required
+                class="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all appearance-none cursor-pointer"
+              >
+                <option value="" disabled selected>Select a type</option>
+                <option value="Pianist" class="bg-surface">Pianist</option>
+                <option value="Accommodation" class="bg-surface">Accommodation</option>
+                <option value="Coaching" class="bg-surface">Coaching</option>
+                <option value="Psychology" class="bg-surface">Psychology</option>
+              </select>
+              <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                <svg class="h-5 w-5 text-text-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div>
+            <label for="price" class="block text-sm font-medium text-text-muted mb-2">Price</label>
+            <input 
+              type="text" 
+              id="price" 
+              name="price" 
+              required
+              class="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all"
+              placeholder="e.g., €50/hour"
+            />
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="relative group/location">
+          <label for="location" class="block text-sm font-medium text-text-muted mb-2">Location</label>
+          <div class="relative">
+            <input 
+              type="text" 
+              id="location" 
+              name="location" 
+              required
+              autocomplete="off"
+              class="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all pl-11"
+              placeholder="e.g., Berlin, Germany"
+            />
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <svg class="h-5 w-5 text-text-muted" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <!-- Autocomplete Dropdown -->
+            <ul id="location-suggestions" class="absolute z-50 w-full bg-surface border border-white/10 rounded-xl mt-2 shadow-xl max-h-60 overflow-y-auto hidden">
+              <!-- Suggestions will be injected here -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label for="description" class="block text-sm font-medium text-text-muted mb-2">Description</label>
+          <textarea 
+            id="description" 
+            name="description" 
+            rows="4" 
+            required
+            class="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all resize-none"
+            placeholder="Describe your service, amenities, or experience..."
+          ></textarea>
+        </div>
+
+        <!-- Repertoire (Conditional) -->
+        <div id="repertoire-container" class="hidden">
+          <label for="repertoire" class="block text-sm font-medium text-text-muted mb-2">Repertoire <span class="text-xs opacity-70">(Separate songs with commas or new lines)</span></label>
+          <textarea 
+            id="repertoire" 
+            name="repertoire" 
+            rows="4" 
+            class="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all resize-none"
+            placeholder="e.g., Moonlight Sonata, River Flows in You, Canon in D..."
+          ></textarea>
+        </div>
+
+        <!-- Photos (Conditional) -->
+        <div id="photos-container" class="hidden">
+          <label for="photos" class="block text-sm font-medium text-text-muted mb-2">Photos <span class="text-xs opacity-70">(Select multiple)</span></label>
+          <div class="relative group/file">
+            <input 
+              type="file" 
+              id="photos" 
+              name="photos" 
+              multiple
+              accept="image/*"
+              class="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20 cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button 
+          type="submit" 
+          class="w-full bg-primary hover:bg-primary-hover text-white font-bold py-4 rounded-xl transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-primary/40 transform hover:-translate-y-0.5"
+        >
+          Publish Service
+        </button>
+      </form>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  const form = document.getElementById('add-service-form') as HTMLFormElement;
+  const locationInput = document.getElementById('location') as HTMLInputElement;
+  const suggestionsList = document.getElementById('location-suggestions') as HTMLUListElement;
+  const typeSelect = document.getElementById('type') as HTMLSelectElement;
+  const repertoireContainer = document.getElementById('repertoire-container');
+  const repertoireInput = document.getElementById('repertoire') as HTMLTextAreaElement;
+  const photosContainer = document.getElementById('photos-container');
+  const photosInput = document.getElementById('photos') as HTMLInputElement;
+  let debounceTimer: ReturnType<typeof setTimeout>;
+
+  if (typeSelect && repertoireContainer && repertoireInput && photosContainer && photosInput) {
+    typeSelect.addEventListener('change', () => {
+      // Reset all
+      repertoireContainer.classList.add('hidden');
+      repertoireInput.removeAttribute('required');
+      photosContainer.classList.add('hidden');
+      photosInput.removeAttribute('required');
+
+      if (typeSelect.value === 'Pianist') {
+        repertoireContainer.classList.remove('hidden');
+        repertoireInput.setAttribute('required', 'true');
+      } else if (typeSelect.value === 'Accommodation') {
+        photosContainer.classList.remove('hidden');
+        // photosInput.setAttribute('required', 'true'); // Optional: make photos required
+      }
+    });
+  }
+
+  if (locationInput && suggestionsList) {
+    locationInput.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      const query = locationInput.value.trim();
+
+      if (query.length < 3) {
+        suggestionsList.classList.add('hidden');
+        return;
+      }
+
+      debounceTimer = setTimeout(async () => {
+        try {
+          const response = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`);
+          const data = await response.json();
+          
+          suggestionsList.innerHTML = '';
+          
+          if (data.features && data.features.length > 0) {
+            data.features.forEach((feature: any) => {
+              const props = feature.properties;
+              const addressParts = [props.name, props.city, props.country].filter(Boolean);
+              const address = addressParts.join(', ');
+              
+              const li = document.createElement('li');
+              li.className = 'px-4 py-3 hover:bg-white/5 cursor-pointer text-text-muted hover:text-white transition-colors border-b border-white/5 last:border-none';
+              li.textContent = address;
+              
+              li.addEventListener('click', () => {
+                locationInput.value = address;
+                suggestionsList.classList.add('hidden');
+              });
+              
+              suggestionsList.appendChild(li);
+            });
+            suggestionsList.classList.remove('hidden');
+          } else {
+            suggestionsList.classList.add('hidden');
+          }
+        } catch (error) {
+          console.error('Error fetching suggestions:', error);
+        }
+      }, 300);
+    });
+
+    // Hide suggestions when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!locationInput.contains(e.target as Node) && !suggestionsList.contains(e.target as Node)) {
+        suggestionsList.classList.add('hidden');
+      }
+    });
+  }
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Publishing...';
+        submitBtn.setAttribute('disabled', 'true');
+        submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+        // Simulate API call
+        setTimeout(() => {
+          alert('Service published successfully! (Mock)');
+          window.location.href = '/';
+        }, 1500);
+      }
+    });
+  }
+</script>
