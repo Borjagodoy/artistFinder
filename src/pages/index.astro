@@ -1,0 +1,186 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SearchBar from '../components/SearchBar.astro';
+---
+
+<Layout title="Artist Service Finder | Find What You Need">
+	<main class="min-h-screen bg-background text-text-main relative overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+      <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px] animate-pulse"></div>
+      <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-600/20 rounded-full blur-[120px] animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <div class="relative z-10 flex flex-col items-center pt-20 pb-10 px-4">
+      <h1 class="text-5xl md:text-7xl font-bold text-center mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/50 tracking-tight">
+        Find Services for Your Art
+      </h1>
+      <p class="text-text-muted text-lg md:text-xl text-center mb-12 max-w-2xl">
+        Connect with pianists, find inspiring accommodation, and discover everything you need for your next project.
+      </p>
+      
+      <div class="w-full mb-16">
+        <SearchBar />
+      </div>
+
+      <div id="results-container" class="w-full min-h-[200px] transition-opacity duration-300">
+        <!-- Results will be injected here -->
+        <div id="quick-access" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <button class="quick-access-btn group relative overflow-hidden bg-surface rounded-2xl p-8 text-left border border-white/5 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-primary/20" data-service="Pianist">
+             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+               <svg xmlns="http://www.w3.org/2000/svg" class="h-32 w-32 text-primary" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z" />
+               </svg>
+             </div>
+             <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors">Find a Pianist</h3>
+             <p class="text-text-muted relative z-10">Discover talented pianists for your next performance or session.</p>
+          </button>
+
+          <button class="quick-access-btn group relative overflow-hidden bg-surface rounded-2xl p-8 text-left border border-white/5 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-primary/20" data-service="Accommodation">
+             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+               <svg xmlns="http://www.w3.org/2000/svg" class="h-32 w-32 text-primary" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+               </svg>
+             </div>
+             <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors">Find Accommodation</h3>
+             <p class="text-text-muted relative z-10">Stay in inspiring places designed for artists and musicians.</p>
+          </button>
+
+          <button class="quick-access-btn group relative overflow-hidden bg-surface rounded-2xl p-8 text-left border border-white/5 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-primary/20" data-service="Coaching">
+             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+               <svg xmlns="http://www.w3.org/2000/svg" class="h-32 w-32 text-primary" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
+               </svg>
+             </div>
+             <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors">Find a Coach</h3>
+             <p class="text-text-muted relative z-10">Overcome blocks and reach your full artistic potential.</p>
+          </button>
+
+          <button class="quick-access-btn group relative overflow-hidden bg-surface rounded-2xl p-8 text-left border border-white/5 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-primary/20" data-service="Psychology">
+             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+               <svg xmlns="http://www.w3.org/2000/svg" class="h-32 w-32 text-primary" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 100-2 1 1 0 000 2zm7-1a1 1 0 11-2 0 1 1 0 012 0zm-.464 5.535a1 1 0 10-1.415-1.414 3 3 0 01-4.242 0 1 1 0 00-1.415 1.414 5 5 0 007.072 0z" clip-rule="evenodd" />
+               </svg>
+             </div>
+             <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors">Artist Psychology</h3>
+             <p class="text-text-muted relative z-10">Mental health support specialized for the creative mind.</p>
+          </button>
+        </div>
+      </div>
+    </div>
+	</main>
+</Layout>
+
+<script>
+  import { searchServices } from '../lib/api';
+
+  const resultsContainer = document.getElementById('results-container');
+  const quickAccessBtns = document.querySelectorAll('.quick-access-btn');
+
+  // Quick Access Logic
+  quickAccessBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const service = btn.getAttribute('data-service');
+      const event = new CustomEvent('set-search', { 
+        detail: { service, location: '' },
+        bubbles: true 
+      });
+      document.dispatchEvent(event);
+    });
+  });
+
+  // Client-Side Rendering Function for Service Card
+  function renderServiceCard(service: any) {
+    return `
+      <a href="/service/${service.id}" class="block group relative bg-surface rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-primary/20 transition-all duration-500 hover:-translate-y-1 cursor-pointer border border-white/5">
+        <div class="aspect-video overflow-hidden relative">
+          <img src="${service.image}" alt="${service.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-lg text-xs font-medium text-white border border-white/10">
+            ${service.type}
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
+        </div>
+        
+        <div class="absolute bottom-0 left-0 right-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+          <div class="flex justify-between items-end mb-1">
+            <h3 class="text-xl font-bold text-white drop-shadow-md truncate pr-2">${service.name}</h3>
+            <div class="flex items-center text-yellow-400 text-sm font-bold bg-black/40 px-1.5 py-0.5 rounded">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+              ${service.rating}
+            </div>
+          </div>
+          <div class="flex items-center text-text-muted text-sm mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            ${service.location}
+          </div>
+          
+          ${service.repertoire ? `
+            <div class="mb-3">
+              <p class="text-xs text-text-muted mb-1">Repertoire Preview:</p>
+              <div class="flex flex-wrap gap-1">
+                ${service.repertoire.slice(0, 2).map((song: string) => `
+                  <span class="text-[10px] bg-white/5 px-2 py-0.5 rounded-full text-white/80 border border-white/5 truncate max-w-[120px]">${song}</span>
+                `).join('')}
+                ${service.repertoire.length > 2 ? `<span class="text-[10px] text-text-muted px-1">+${service.repertoire.length - 2} more</span>` : ''}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between border-t border-white/10 pt-3 mt-3">
+            <span class="text-primary font-semibold">${service.price}</span>
+            <span class="text-xs text-text-muted group-hover:text-white transition-colors">View Details &rarr;</span>
+          </div>
+        </div>
+      </a>
+    `;
+  }
+
+  // Search Event Listener
+  document.addEventListener('search-service', async (e: any) => {
+    const { service, location } = e.detail;
+    
+    if (!resultsContainer) return;
+
+    // Show loading state
+    resultsContainer.style.opacity = '0.5';
+    
+    try {
+      // Client-side search call
+      const services = await searchServices(service || '', location || '');
+      
+      if (services.length > 0) {
+        resultsContainer.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl mx-auto px-4">
+            ${services.map((s: any) => renderServiceCard(s)).join('')}
+          </div>
+        `;
+      } else if (service || location) {
+        resultsContainer.innerHTML = `
+          <div class="text-center py-20">
+            <p class="text-text-muted text-xl">No services found for "${service}" in "${location}"</p>
+          </div>
+        `;
+      } else {
+        // Reset to initial state (Quick Access) if search is cleared? 
+        // Or just show "Start typing..."
+        // For now, let's reload the page to get Quick Access back or just show empty message
+         resultsContainer.innerHTML = `
+          <div class="text-center py-20">
+            <p class="text-text-muted text-xl">Start typing to find services...</p>
+          </div>
+        `;
+      }
+
+    } catch (error) {
+      console.error('Error searching services:', error);
+      resultsContainer.innerHTML = '<p class="text-center text-red-400">Something went wrong. Please try again.</p>';
+    } finally {
+      resultsContainer.style.opacity = '1';
+    }
+  });
+</script>
